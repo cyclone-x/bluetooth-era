@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — "Bluetooth Era"
+  Palette pulled from the dusk street-market scene: sodium streetlight amber,
+  the Bluetooth-logo blue, weathered signage rust, and paper-cream signage text.
+*/
+@theme {
+  --color-night-950: #070b14;
+  --color-night-900: #0c1220;
+  --color-night-800: #141d33;
+
+  --color-amber-400: #f0b658;
+  --color-amber-500: #e2a13c;
+  --color-amber-600: #b97b23;
+
+  --color-signal-400: #6fa2ff;
+  --color-signal-500: #3f7fe0;
+  --color-signal-600: #2c5cb0;
+
+  --color-rust-500: #a4501f;
+  --color-cream-100: #f8f0dd;
+  --color-cream-200: #f3e8cf;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --shadow-glass:
+    0 16px 48px -12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-night-950);
+  color: var(--color-cream-100);
+  font-family: var(--font-body);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Safe-area corners ---------- */
+.safe-t {
+  top: max(1rem, env(safe-area-inset-top));
+}
+.safe-b {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.safe-l {
+  left: max(1rem, env(safe-area-inset-left));
+}
+.safe-r {
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+/* ---------- Background scene ---------- */
+.hero-bg {
+  background-image: url("/bg/scene-wide.png");
+  background-size: cover;
+  background-position: center;
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
+
+/* ---------- Film grain overlay ---------- */
+.grain-overlay {
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Glass recipe ---------- */
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.055)
+  );
+  backdrop-filter: blur(48px) saturate(1.7);
+  -webkit-backdrop-filter: blur(48px) saturate(1.7);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ---------- Clock colon blink ---------- */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1s step-start infinite;
+}
+
+/* ---------- Vinyl spin ---------- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vinyl-spin {
+  animation: spin 8s linear infinite;
+}
+
+/* ---------- Bluetooth "pairing ping" — signature motion ----------
+   A soft ring that pulses outward from the play button, echoing the
+   glowing hand-off dots between the two phones in the reference art. */
+@keyframes pairing-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.pairing-ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--color-signal-400);
+  animation: pairing-ping 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- Seek bar transfer dots ----------
+   A travelling dotted glow along the filled rail, referencing the
+   Bluetooth "sending / receiving" hand-off beam in the poster art. */
+@keyframes transfer-dots {
+  to {
+    background-position: 16px 0;
+  }
+}
+.seek-fill-active {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.9) 0px,
+    rgba(255, 255, 255, 0.9) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  background-size: 16px 100%;
+  animation: transfer-dots 0.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin,
+  .pairing-ping::after,
+  .seek-fill-active,
+  .blink {
+    animation: none !important;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
